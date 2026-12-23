@@ -1,0 +1,28 @@
+rustc 1.99.0-nightly (d453bdd8f 2026-08-14)
+antt 0.0.0 (build src-7d932810cdf55b6dd599cb618de37b82ce6406ced178bb6830f2b1a3aea6b0bd.bid-93a0b188a8e540abf1043f53f2ef8b8c7c8e89ef)
+nightly contract checks off: compiled, returned false
+nightly contract checks on: compiled, failed at runtime
+overflow-checks=yes
+16,777,216 triples: fits=0 wrong, strict=32896 wrong
+naive and postcheck: correct on non-overflowing inputs, panic on (250, 10, 8)
+  fits: (cond (leb start limit) (cond (ltb limit start) panicked (returned (leb count (sub8 limit start)))) (returned false))
+    probe.correct passed both kernels (nat enabled, no axioms listed)
+  strict: (cond (leb start limit) (cond (ltb limit start) panicked (returned (ltb count (sub8 limit start)))) (returned false))
+    NoProofFound (expected)
+  naive: (cond (ltb 255 (start + count)) panicked (returned (leb (add8 start count) limit)))
+    NoProofFound (expected)
+  postcheck: (cond (ltb 255 (start + count)) panicked (cond (leb start (add8 start count)) (returned (leb (add8 start count) limit)) (returned false)))
+    NoProofFound (expected)
+  outside: unsupported XOR rejected at capture
+overflow-checks=no
+16,777,216 triples: fits=0 wrong, strict=32896 wrong
+naive=5592320 wrong, postcheck=0 wrong (wrapping)
+  fits: (cond (leb start limit) (returned (leb count (sub8 limit start))) (returned false))
+    probe.correct passed both kernels (nat enabled, no axioms listed)
+  strict: (cond (leb start limit) (returned (ltb count (sub8 limit start))) (returned false))
+    NoProofFound (expected)
+  naive: (returned (leb (add8 start count) limit))
+    NoProofFound (expected)
+  postcheck: (cond (leb start (add8 start count)) (returned (leb (add8 start count) limit)) (returned false))
+    probe.correct passed both kernels (nat enabled, no axioms listed)
+  outside: unsupported XOR rejected at capture

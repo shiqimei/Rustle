@@ -1,0 +1,23 @@
+-- Only the body of observed is generated. The contract uses unbounded addition.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌
+from native.Bool use leb, ltb
+from std.Bool use Bool, cond, false
+from std.Path use ◌≡◌
+
+pub data Outcome : Type 0 where
+  returned : Bool → Outcome
+  panicked : Outcome
+
+abbrev pub add8 : ℕ → ℕ → ℕ
+add8 a b = cond (ltb 255 (a + b)) (a + b - 256) (a + b)
+
+abbrev pub sub8 : ℕ → ℕ → ℕ
+sub8 a b = cond (ltb a b) (a + 256 - b) (a - b)
+
+pub observed : ℕ → ℕ → ℕ → Outcome
+observed start count limit = @BODY@
+
+pub correct : (start count limit : ℕ) → start ≤ 255 → count ≤ 255 → limit ≤ 255 →
+    observed start count limit ≡ returned (leb (start + count) limit)
+unfolding observed
+correct start count limit hs hc hl = grind
