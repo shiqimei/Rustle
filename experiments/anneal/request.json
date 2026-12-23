@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "compilation": {
+    "source_root": "../fits",
+    "crate_root": "ranges.rs",
+    "crate_name": "ranges",
+    "source_files": [
+      "ranges.rs"
+    ],
+    "overflow_checks": false,
+    "edition": "2024",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "scope": {
+    "kind": "selected_unit",
+    "roots": [
+      "fits"
+    ]
+  },
+  "proof": {
+    "source_root": ".",
+    "sources": [
+      {
+        "module": "Spec",
+        "path": "Spec.lean",
+        "role": "specification"
+      },
+      {
+        "module": "Proof",
+        "path": "Proof.lean",
+        "role": "proof"
+      }
+    ]
+  }
+}
